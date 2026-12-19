@@ -1,7 +1,7 @@
 class TicTacToeLogik:
     def __init__(self):
         self.spielfeld = [["" for _ in range(3)] for _ in range(3)]
-        self.aktueller_spieler: "X"
+        self.aktueller_spieler = "X"
         self.spiel_vorbei = False
 
     def zug_machen(self, zeile: int, spalte: int) -> bool:
@@ -19,7 +19,7 @@ class TicTacToeLogik:
             self.aktueller_spieler = "X"
 
     def gewinner_pruefen(self) -> str | None:
-        s = self.spielefeld
+        s = self.spielfeld
         # Zeilen und Spalten prüfen
         for i in range(3):
             if s[i][0] == s[i][1] == s[i][2] != "":
