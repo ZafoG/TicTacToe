@@ -5,5 +5,10 @@ from tkinter import messagebox
 root = tk.Tk()
 root.title("Tic Tac Toe")
 
-# 2. Fesnter offen halten und auf Events (z.B. Klicks warten)
+# 2. Funktion, die beim Klick auf ienen Button aufgerufen wird
+def feld_geklickt(zeile, spalte):
+    print(f"Klick auf Zeile {zeile}, Spalte {spalte}")
+
+
+# 4. Fenster offen halten
 root.mainloop()
