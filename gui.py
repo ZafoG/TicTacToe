@@ -30,7 +30,26 @@ class TicTacToeGUI:
                 self.buttons.append(reihe)
 
     def feld_geklickt(self, zeile: int, spalte: int):
-        pass
+        # 1. Logik fragen, ob der Zug gültig ist
+        if not self.logik.zug_machen(zeile, spalte):
+            return
+
+        # 2. Button-Text in der GUI aktualisieren
+        self.buttons[zeile][spalte].config(text=self.logik.aktueller_spieler)
+
+        # 3. Prüfen, ob jemand gewonnen hat oder es unentschieden ist
+        gewinner = self.logik.gewinner_pruefen()
+        if gewinner is not None:
+            messagebox.showinfo("Spiel vorbei", f"Spieler {gewinner} hat gewonnen!")
+            self.neustart()
+            return
+        if self.logik.ist_unentschieden():
+            messagebox.showinfo("Spiel vorbei", "Unentschieden!")
+            self.neustart()
+            return
+
+        # 4. Nächster Spieler ist dran
+        self.logik.spieler_wechseln()
 
     def neustart(self):
         pass
