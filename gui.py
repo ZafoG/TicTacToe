@@ -15,21 +15,21 @@ class TicTacToeGUI:
         for zeile in range(3):
             reihe = []
             for spalte in range(3):
-                reihe = []
-                for spalte in range(3):
-                    btn = tk.Button(
-                        self.root,
-                        text="",
-                        font=("Arial", 24),
-                        width=5,
-                        height=2,
-                        command=lambda z=zeile, s=spalte: self.feld_geklickt(z,s,)
-                    )
-                    btn.grid(row=zeile, column=spalte)
-                    reihe.append(btn)
-                self.buttons.append(reihe)
+                btn = tk.Button(
+                    self.root,
+                    text="",
+                    font=("Arial", 24),
+                    width=5,
+                    height=2,
+                    command=lambda z=zeile, s=spalte: self.feld_geklickt(z,s)
+                )
+                btn.grid(row=zeile, column=spalte)
+                reihe.append(btn)
+            self.buttons.append(reihe)
 
     def feld_geklickt(self, zeile: int, spalte: int):
+
+        print(f"Klick z={zeile} s={spalte}")
         # 1. Logik fragen, ob der Zug gültig ist
         if not self.logik.zug_machen(zeile, spalte):
             return
