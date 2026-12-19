@@ -52,7 +52,10 @@ class TicTacToeGUI:
         self.logik.spieler_wechseln()
 
     def neustart(self):
-        pass
+        self.logik.neustart()
+        for zeile in range(3):
+            for spalte in range(3):
+                self.buttons[zeile][spalte].config(text="")
 
 if __name__ == "__main__":
     root = tk.Tk()
