@@ -34,6 +34,7 @@ class TicTacToeLogik:
             self.spiel_vorbei = True
             return s[0][0]
         if s[0][2] == s[1][1] == s[2][0] != "":
+            self.spiel_vorbei = True
             return s[0][2]
 
         return None
