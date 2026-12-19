@@ -1,30 +1,18 @@
 import tkinter as tk
 from tkinter import messagebox
+from logic import TicTacToeLogik
 
-# 1. Hauptfenster erstellen
-root = tk.Tk()
-root.title("Tic Tac Toe")
+class TicTacToeGUI:
+    def __init__(self, root: tk.Tk):
+        pass
 
-# 2. Funktion, die beim Klick auf ienen Button aufgerufen wird
-def feld_geklickt(zeile, spalte):
-    print(f"Klick auf Zeile {zeile}, Spalte {spalte}")
+    def feld_geklickt(self, zeile: int, spalte: int):
+        pass
 
-# 3. 3x3-Gitter aus Buttons erstellen
-buttons = []
-for zeile in range(3):
-    reihe = []
-    for spalte in range(3):
-        btn = tk.Button(
-            root,
-            text="",
-            font=("Arial", 24),
-            width=5,
-            height=2,
-            command=lambda z=zeile, s=spalte : feld_geklickt(z,s)
-        )
-        btn.grid(row=zeile, column=spalte)
-        reihe.append(btn)
-buttons.append(reihe)
+    def neustart(self):
+        pass
 
-# 4. Fenster offen halten
-root.mainloop()
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = TicTacToeGUI(root)
+    root.mainloop()
